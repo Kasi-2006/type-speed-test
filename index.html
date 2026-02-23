@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypingTest.com | Professional Typing Speed Test</title>
+    <meta name="description" content="Check your typing skills in a minute. Join millions of test takers.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <img src="logo.png" alt="VelocityType Logo" class="main-logo">
+            </div>
+            <button class="login-btn" id="login-open-btn">Log in</button>
+            <nav class="side-nav">
+                <a href="#" class="nav-item active">Typing Test</a>
+                <a href="#" class="nav-item">Typing Practice</a>
+                <a href="#" class="nav-item">Typing Lessons</a>
+                <a href="#" class="nav-item">Tricky Keys</a>
+                <a href="#" class="nav-item">Typing Benchmark</a>
+                <a href="#" class="nav-item">Typing Certification</a>
+                <a href="#" class="nav-item">Bigram Blitz</a>
+                <a href="#" class="nav-item">Typing Games</a>
+                <a href="#" class="nav-item">Typing Challenge</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Banner placeholder -->
+            <div class="top-banner">
+                <div class="banner-content">
+                    <span>Airo™ is the colleague you've <strong>always</strong> wanted.</span>
+                </div>
+            </div>
+
+            <div class="content-wrapper">
+                <header class="page-header">
+                    <h1>Check your typing skills in a minute</h1>
+                    <p class="subtitle">Type away to join 150+ million test takers!</p>
+                </header>
+
+                <div class="test-config-card">
+                    <img src="typing_illustration_left.png" alt="Typing Illustration" class="illustration left">
+                    <img src="typing_illustration_right.png" alt="Typing Illustration" class="illustration right">
+
+                    <div class="config-controls">
+                        <label>SELECT YOUR TEST</label>
+                        <div class="select-group">
+                            <select id="time-select">
+                                <option value="60">1 Minute Test</option>
+                                <option value="120">2 Minute Test</option>
+                                <option value="180">3 Minute Test</option>
+                            </select>
+                            <select id="text-select">
+                                <option value="easy">Easy Text</option>
+                                <option value="medium" selected>Medium Text</option>
+                                <option value="hard">Hard Text</option>
+                            </select>
+                        </div>
+
+                        <button id="start-btn" class="start-test-btn">START TEST</button>
+
+                        <div class="dark-mode-toggle">
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="dark-mode-input">
+                                <label for="dark-mode-input"></label>
+                            </div>
+                            <span>Dark Mode</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="typing-container hidden" id="typing-container">
+                    <section class="stats-bar">
+                        <div class="stat-item">
+                            <span class="label">TIME</span>
+                            <span class="value" id="timer">60s</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">WPM</span>
+                            <span class="value" id="wpm">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">ACCURACY</span>
+                            <span class="value" id="accuracy">100%</span>
+                        </div>
+                    </section>
+
+                    <div class="text-display" id="text-display"></div>
+                    <textarea id="typing-input" spellcheck="false"></textarea>
+
+                    <button id="restart-btn" class="restart-btn">RESTART</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>User Login</h2>
+                <p>Welcome back! Please enter your details.</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username or Email</label>
+                    <input type="text" id="username" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn-login-submit">LOGIN NOW</button>
+            </form>
+            <button class="btn-text-close" id="login-close-btn">Maybe Later</button>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div id="results-modal" class="modal">
+        <div class="modal-content">
+            <h2>Test Results</h2>
+            <div class="results-grid">
+                <div class="result-box">
+                    <span class="res-val" id="final-wpm">0</span>
+                    <span class="res-lbl">WPM</span>
+                </div>
+                <div class="result-box">
+                    <span class="res-val" id="final-accuracy">0%</span>
+                    <span class="res-lbl">ACCURACY</span>
+                </div>
+            </div>
+            <button id="close-modal" class="btn-primary">Try Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
